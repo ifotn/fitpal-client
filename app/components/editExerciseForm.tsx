@@ -42,7 +42,8 @@ export default function EditExerciseForm({ id, exercise }: Props) {
             const res: Response = await fetch(`${apiDomain}/exercises/${id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                body: JSON.stringify(payload),
+                credentials: 'include'
             });
 
             const apiResponse = await res.json();

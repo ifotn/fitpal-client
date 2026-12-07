@@ -2,6 +2,7 @@
 
 import { Exercise } from "@/app/types/exercise";
 import { useForm,  Controller } from "react-hook-form";
+import { useRouter } from "next/navigation";
 
 interface FormData {
     name: string;
@@ -10,6 +11,7 @@ interface FormData {
 }
 
 export default function CreateExercise() {
+    const router = useRouter();
     // set up react-hook-form
     const { register, handleSubmit, formState: { errors, isSubmitSuccessful }} = useForm<FormData>({
         defaultValues: {
@@ -37,11 +39,13 @@ export default function CreateExercise() {
             const res: Response = await fetch(`${apiDomain}/exercises`, {
                method: 'POST',
                headers: { 'Content-Type': 'application/json' },
-               body: JSON.stringify(payload)
+               body: JSON.stringify(payload),
+               credentials: 'include'
             });
 
-            const apiResponse = await res.json();
-            console.log(apiResponse);
+            if (res.ok) { router.push('/exercises')};
+            // const apiResponse = await res.json();
+            // console.log(apiResponse);
         }
         catch (error: unknown) {
             console.log(error);

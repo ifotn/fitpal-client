@@ -1,6 +1,7 @@
 'use client';
 
 import { useForm  } from "react-hook-form";
+import { useRouter  } from "next/navigation";
 
 interface LoginFormData {
     username: string;
@@ -8,6 +9,8 @@ interface LoginFormData {
 }
 
 export default function Login () {
+    const router = useRouter();
+
     // set up react-hook-form
     const { register, handleSubmit, setError, formState: { errors }} =
         useForm<LoginFormData>({
@@ -17,11 +20,10 @@ export default function Login () {
             }
         });
 
-
     const onSubmit = async (data: LoginFormData) => {
-        console.log(`Submitted: `, data);
+        // console.log(`Submitted: `, data);
 
-        try {
+       // try {
             // create json payload from form values
             const payload = {
                 username: data.username,
@@ -38,12 +40,22 @@ export default function Login () {
                 credentials: 'include' // include cookies in req/res so we get jwt
             });
 
-            const apiResponse = await res.json();
-            console.log(apiResponse);
-        }
-        catch (error:unknown) {
-            console.log(error);
-        }
+
+            //console.log(apiResponse);
+             if (!res.ok) {
+                 setError('username', { message: 'Invalid Login' }); //throw new Error(apiResponse);
+             }
+             else {
+                 const apiResponse = await res.json();
+                 console.log('login ok');
+                router.push('/exercises');
+                //return;
+            }
+        // }
+        // catch (error:unknown) {
+        //      console.log(error);
+        //     setError('username', { message: 'Login Failed' });
+        // }
     }
 
     return (

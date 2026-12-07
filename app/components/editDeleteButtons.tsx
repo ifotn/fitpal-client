@@ -15,7 +15,8 @@ export default function EditDeleteButtons({ id }: Props) {
             const apiDomain: string = process.env.NEXT_PUBLIC_API_DOMAIN!
 
             await fetch(`${apiDomain}/exercises/${id}`, {
-                method: 'DELETE'
+                method: 'DELETE',
+                credentials: 'include'
             });
 
             router.refresh();
