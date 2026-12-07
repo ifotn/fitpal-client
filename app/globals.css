@@ -59,8 +59,26 @@ button, .button {
   margin: 0.25rem;
 }
 
+.deleteButton {
+  background-color: firebrick;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 0.25rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  border: none;
+  margin: 0.25rem;
+}
+
 button:hover {
   background-color: #1e40af;
+  cursor: pointer;
+}
+
+.deleteButton:hover {
+  background-color: red;
   cursor: pointer;
 }
 
