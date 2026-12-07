@@ -2,6 +2,7 @@
 
 import { useForm  } from "react-hook-form";
 import { useRouter  } from "next/navigation";
+import { useGlobalContext } from "@/app/context/globalContext";
 
 interface LoginFormData {
     username: string;
@@ -10,6 +11,7 @@ interface LoginFormData {
 
 export default function Login () {
     const router = useRouter();
+    const { setUsername } = useGlobalContext();
 
     // set up react-hook-form
     const { register, handleSubmit, setError, formState: { errors }} =
@@ -48,6 +50,7 @@ export default function Login () {
              else {
                  const apiResponse = await res.json();
                  console.log('login ok');
+                 setUsername(apiResponse);
                 router.push('/exercises');
                 //return;
             }

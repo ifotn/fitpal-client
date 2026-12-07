@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useGlobalContext } from "@/app/context/globalContext";
 
 export default function Navbar() {
     const router = useRouter();
+    const { username, setUsername } = useGlobalContext();
 
     const handleLogout = async () => {
         const apiDomain: string = process.env.NEXT_PUBLIC_API_DOMAIN!;
@@ -12,7 +14,9 @@ export default function Navbar() {
         const res: Response = await fetch(`${apiDomain}/users/logout`, { credentials: 'include'});
 
         if (res.ok) {
+            setUsername('');
             router.push('/');
+            return;
         }
         else {
             console.log('Log out failed');
@@ -26,9 +30,18 @@ export default function Navbar() {
                 <li><Link href="/" className="hover:text-gray-300">Home</Link></li>
                 <li><Link href="/about" className="hover:text-gray-300">About</Link></li>
                 <li><Link href="/exercises" className="hover:text-gray-300">Exercises</Link></li>
-                <li><Link href="/register" className="hover:text-gray-300">Register</Link></li>
-                <li><Link href="/login" className="hover:text-gray-300">Login</Link></li>
-                <li><a href="#" className="hover:text-gray-300" onClick={handleLogout}>Logout</a></li>
+                {username &&
+                    <>
+                        <li><Link href="#" className="hover:text-gray-300">{username}</Link> </li>
+                        <li><a href="#" className="hover:text-gray-300" onClick={handleLogout}>Logout</a></li>
+                    </>
+                }
+                {!username &&
+                    <>
+                        <li><Link href="/register" className="hover:text-gray-300">Register</Link></li>
+                        <li><Link href="/login" className="hover:text-gray-300">Login</Link></li>
+                    </>
+                }
             </ul>
         </nav>
     )

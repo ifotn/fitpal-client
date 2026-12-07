@@ -3,6 +3,7 @@
 import { Exercise } from "@/app/types/exercise";
 import { useForm,  Controller } from "react-hook-form";
 import { useRouter } from "next/navigation";
+import { useGlobalContext } from "@/app/context/globalContext";
 
 interface FormData {
     name: string;
@@ -12,6 +13,10 @@ interface FormData {
 
 export default function CreateExercise() {
     const router = useRouter();
+
+    const { username } = useGlobalContext();
+    if (!username) { location.href = '/login' };
+
     // set up react-hook-form
     const { register, handleSubmit, formState: { errors, isSubmitSuccessful }} = useForm<FormData>({
         defaultValues: {
